@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maame Efua Dufie Buabeng-Inkum - Computer Science Student </title>
+    <style>
+        :root {
+            --primary-color: #3a506b;
+            --secondary-color: #5bc0be;
+            --accent-color: #1c2541;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --text-color: #333;
+            --section-padding: 2rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        img{
+            border-radius: 50px;
+            height: 200px;
+            width: 200px;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: var(--section-padding) 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--primary-color) 100%);
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-item i {
+            font-size: 1.2rem;
+        }
+
+        section {
+            padding: var(--section-padding) 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+
+        .education-item, .experience-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--accent-color);
+        }
+
+        .item-date {
+            color: #666;
+            font-style: italic;
+        }
+
+        .item-subtitle {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skill-category {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .skill-category h4 {
+            margin-bottom: 0.8rem;
+            color: var(--primary-color);
+        }
+
+        .skill-item {
+            margin-bottom: 0.8rem;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.3rem;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background-color: var(--secondary-color);
+            border-radius: 4px;
+        }
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-image {
+            height: 180px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .project-content {
+            padding: 1.2rem;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-color);
+        }
+
+        .project-description {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-tag {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: color 0.3s ease;
+        }
+
+        .project-link:hover {
+            color: var(--secondary-color);
+        }
+
+        .interests-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .interest-item {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            min-width: 200px;
+        }
+
+        .interest-icon {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: var(--section-padding);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .social-link {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: var(--secondary-color);
+        }
+
+        .download-btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Animation classes */
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .slide-up {
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="header-bg"></div>
+        <div class="header-content container">
+            <img src="c:\Users\Isaac Assan\Downloads\IMG_20250426_111232_359.jpg" alt="picture of the future paediatric surgeon DR.Ekko Maame Efua Maelys Buabeng-Inkum" width="100px" height="100" border-radius="50%"/>
+            <h1 class="fade-in">Maame Efua Dufie Buabeng-Inkum</h1>
+            <p class="subtitle fade-in">Computer Science Student</p>
+            <div class="contact-info fade-in">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>maameefuabuabenginkum@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+233 123 456 789</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Accra, Ghana</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="about">
+            <h2 class="section-title slide-up">About Me</h2>
+            <div class="slide-up">
+                <p>Passionate computer science student with a strong foundation in software development, algorithms, and data structures. Experienced in full-stack web development,mobile app creation and AI/ML. Enthusiastic about solving complex problems through innovative technology solutions and continuous learning.</p>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2 class="section-title slide-up">Education</h2>
+            <div class="grid-container">
+                <div class="education-item slide-up">
+                    <div class="item-header">
+                        <h3 class="item-title">Tertiary Level Education</h3>                                   >
+                        <span class="item-date">2022 - Present</span>
+                    </div>
+                    <h2 class="item-title">Bachelor of Science in Computer Science</h2 
+                    <p class="item-subtitle">University of Cape Coast</h2>
+                    <ul>
+                        <li>Current GPA: 3.1</li>
+                        <li>Specializing in Software Engineering and Artificial Intelligence</li>
+                        <li>Dean's List Honoree (1 Semester)</li>
+                    </ul>
+                </div>
+                <div class="education-item slide-up">
+                    <div class="item-header">
+                        <h3 class="item-title">Secondary Level Education</h3>
+                        <span class="item-date">2019 - 2022</span>
+                    </div>
+                    <p class="item-subtitle">Wesley Girls' High School</p>
+                    <ul>
+                        <li>Subjects: Mathematics (A), Physics (A), Chemistry (A), Biology (A)</li>
+                        <li>Head of Computer Club</li>
+                        <li>Head of Hockey Team</li>
+                        <li>Captain of Football Team</li>
+                    </ul>
+                    </ul>
+                </div>
+                <div class="education-item slide-up">
+                    <div class="item-header">
+                        <h3 class="item-title">Basic Level Education</h3>
+                        <span class="item-date">2017 - 2019</span>
+                    </div>
+                    <p class="item-subtitle">Garrison Basic School</p>
+                    <ul>
+                        <li>Subjects: Mathematics (1), social studies (1),Integrated Science (1), English (1)</li>
+                        <li>President of CAMFED</li>
+                        <li>Head of Netball Team</li>
+                        <li>Captain of Football Team</li>
+                    </ul>
+                    </ul>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title slide-up">Technical Skills</h2>
+            <div class="skills-container">
+                <div class="skill-category slide-up">
+                    <h4>Programming Languages</h4>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Python</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>JavaScript</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Java</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category slide-up">
+                    <h4>Web Development</h4>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>HTML/CSS</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>React.js</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Node.js</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category slide-up">
+                    <h4>Other Technologies</h4>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Git/GitHub</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>SQL Databases</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Docker</span>
+                            <span>70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2 class="section-title slide-up">Projects</h2>
+            <div class="projects-container">
+                <div class="project-card slide-up">
+                    <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">BeGenius E-Learning Platform</h3>
+                        <p class="project-description">A full-stack e-learning platform with course management, user authentication, and payment integration.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">MongoDB</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fab fa-github"></i> Code</a>
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card slide-up">
+                    <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="project-content">
+                        <h3 class="project-title"> Jarvis AI-Powered Chatbot</h3>
+                        <p class="project-description">A natural language processing chatbot using Python and TensorFlow.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">TensorFlow</span>
+                            <span class="tech-tag">NLTK</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fab fa-github"></i> Code</a>
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card slide-up">
+                    <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1556740738-b6a63e27c4df?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">Vine HealthTracker</h3>
+                        <p class="project-description">A cross-platform mobile applicatinn for tracking health status digitally with data visualization.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">Firebase</span>
+                            <span class="tech-tag">Redux</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fab fa-github"></i> Code</a>
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> App Store</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2 class="section-title slide-up">Experience</h2>
+            <div class="grid-container">
+                <div class="experience-item slide-up">
+                    <div class="item-header">
+                        <h3 class="item-title">Software Development Intern</h3>
+                        <span class="item-date">2023- Vacation</span>
+                    </div>
+                    <p class="item-subtitle">MEST Africa, Accra</p>
+                    <ul>
+                        <li>Developed and maintained web applications using React and Django</li>
+                        <li>Collaborated with a team of 5 developers on an e-commerce platform</li>
+                        <li>Implemented RESTful APIs and optimized database queries</li>
+                    </ul>
+                </div>
+                <div class="experience-item slide-up">
+                    <div class="item-header">
+                        <h3 class="item-title">Student Intern</h3>
+                        <span class="item-date">2024 - Vacation</span>
+                    </div>
+                    <p class="item-subtitle">Enterprise Ghana,Accra</p>
+                    <ul>
+                        <li>Assisted experts in teaching introductory programming courses to newbies</li>
+                        <li>Conducted lab sessions and help students debug code</li>
+                        <li>Helped in providindg constructive feedback</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="interests">
+            <h2 class="section-title slide-up">Interests</h2>
+            <div class="interests-container">
+                <div class="interest-item slide-up">
+                    <div class="interest-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div>
+                        <h4>AI & Machine Learning</h4>
+                        <p>Exploring applications of AI in solving real-world problems</p>
+                    </div>
+                </div>
+                <div class="interest-item slide-up">
+                    <div class="interest-icon">
+                        <i class="fas fa-globe-africa"></i>
+                    </div>
+                    <div>
+                        <h4>Tech in Africa</h4>
+                        <p>Developing solutions for African challenges</p>
+                    </div>
+                </div>
+                <div class="interest-item slide-up">
+                    <div class="interest-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div>
+                        <h4>Mentoring</h4>
+                        <p>Helping younger students learn programming</p>
+                    </div>
+                </div>
+                <div class="interest-item slide-up">
+                    <div class="interest-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div>
+                        <h4>Reading</h4>
+                        <p>Tech books, African literature, and philosophy</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="fade-in">
+        <div class="container">
+            <h3>Let's Connect!</h3>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-medium"></i></a>
+            </div>
+            <p>© 2025 Maame Efua Dufie Buabeng-Inkum. All rights reserved.</p>
+            <button id="downloadBtn" class="download-btn">
+                <i class="fas fa-download"></i> Download CV
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.slide-up, .fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+
+            // Download button functionality
+            document.getElementById('downloadBtn').addEventListener('click', function() {
+                alert('CV download would start here in a real implementation. This is a demo.');
+                // In a real implementation, you would link to a PDF or generate one
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+
+        // Dynamic year in footer
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearSpan = document.createElement('span');
+            yearSpan.textContent = new Date().getFullYear();
+            document.querySelector('footer p').innerHTML = 
+                `© ${new Date().getFullYear()} Maame Efua Buabeng-Inkum. All rights reserved.`;
+        });
+    </script>
+</body>
+</html>

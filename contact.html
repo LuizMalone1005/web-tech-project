@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contact Us - Campus Hostel Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      background: #f2f2f2;
+      color: #333;
+    }
+
+    .page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+    }
+
+    header {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    nav {
+      background: #444;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #30302f;
+      text-decoration: underline;
+      transition: color 0.3s ease;
+    }
+
+    .content-wrapper {
+      flex: 1;
+      padding-top: 180px;
+      padding-bottom: 60px;
+    }
+    .faq-section {
+  max-width: 800px;
+  margin: 4rem auto 2rem;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
+}
+
+.faq-section h3 {
+  font-size: 22px;
+  margin-bottom: 1.5rem;
+  color: #30302f;
+  text-align: center;
+}
+
+.faq-item {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.faq-question {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-size: 16px;
+  padding: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: #333;
+  
+}
+
+.faq-question:hover {
+  background: #f7f7f7;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  padding: 0 1rem;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 300px;
+  padding-top: 0.5rem;
+  padding-bottom: 1rem;
+}
+
+.container {
+  max-width: 700px;
+  margin: auto;
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+  h2, h3, h4 {
+  color: #30302f;
+}
+
+form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+form input, form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 1.5rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: inherit;
+}
+
+form button {
+  width: 100%;
+  padding: 12px;
+  background: #333;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+    .map-box {
+  max-width: 1000px;
+  margin: 2rem auto 4rem;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.05);
+  text-align: center;
+}
+
+.map-box h3 {
+  margin-bottom: 1rem;
+  color: #30302f;
+}
+
+    form button:hover {
+      background: #30302f;
+      color: #000;
+      transition: all 0.3s ease;
+    }
+
+    .section {
+      margin-top: 3rem;
+      padding: 2rem;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    }
+
+    iframe {
+      border-radius: 10px;
+    }
+
+    footer {
+      background:#222;
+      color:#eee;
+      padding:3rem 1rem;
+      font-family:Arial, sans-serif;
+      text-align:center;
+    }
+    
+    footer a {
+      color: #ccc;
+      margin: 0 12px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .social-connect {
+  max-width: 800px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.social-connect h3 {
+  color: #30302f;
+  font-size: 22px;
+  margin-bottom: 0.5rem;
+}
+
+.social-connect p {
+  font-size: 15px;
+  margin-bottom: 1.5rem;
+  color: #555;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+.info-grid {
+  max-width: 1000px;
+  margin: 4rem auto;
+  display: flex;
+  gap: 2rem;
+  padding: 0 1rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.info-box {
+  flex: 1 1 300px;
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
+}
+
+.info-box h3 {
+  color: #30302f;
+  margin-bottom: 1rem;
+  font-size: 20px;
+}
+
+.info-box p {
+  margin: 0.5rem 0;
+  font-size: 15px;
+}
+
+.social-icons a {
+  font-size: 20px;
+  padding: 12px;
+  color: white;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+  text-decoration: none;
+}
+
+.social-icons a:hover {
+  transform: scale(1.15);
+}
+
+.social-icons .facebook {
+  background: #3b5998;
+}
+
+.social-icons .whatsapp {
+  background: #25D366;
+}
+
+.social-icons .instagram {
+  background: #e1306c;
+}
+
+.social-icons .x-twitter {
+  background: #000;
+}
+
+    footer a:hover {
+      color: #30302f;
+    }
+    
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #30302f;
+      border: none;
+      color: #000;
+      padding: 10px 15px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      width: auto;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Header and Nav -->
+    <div class="top-bar">
+      <header>
+        <h1>Campus Hostel Management System</h1>
+      </header>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" style="color: #30302f;">Contact</a>
+        <a href="booking.html">Book a Room</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+      <div class="container">
+        <h2>Contact Us</h2>
+        <form onsubmit="return handleSubmit(event)">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required />
+
+          <label for="email">Email Address</label>
+          <input type="email" id="email" required />
+
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" required></textarea>
+
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+      <!-- Contact and Office Hours Section -->
+<div class="info-grid">
+  <div class="info-box">
+    <h3>📞 Our Contact Information</h3>
+    <p><strong>Phone:</strong> +233 24 123 4567</p>
+    <p><strong>Email:</strong> hostel@campusmgmt.edu.gh</p>
+    <p><strong>Office:</strong> UCC Campus, Science Market</p>
+  </div>
+
+  <div class="info-box">
+    <h3>⏰ Office Hours</h3>
+    <p><strong>Monday – Friday:</strong> 8:00 AM – 5:00 PM</p>
+    <p><strong>Saturday:</strong> 9:00 AM – 1:00 PM</p>
+    <p><strong>Sunday:</strong> Closed</p>
+  </div>
+</div>
+
+      <!-- Our Contact Info -->
+      <div class="section">
+        <h3>📞 Our Contact Information</h3>
+        <p><strong>Phone:</strong> +233 24 123 4567</p>
+        <p><strong>Email:</strong> hostel@campusmgmt.edu.gh</p>
+        <p><strong>Office:</strong> UCC Campus, Science Market</p>
+      </div>
+
+      <!-- Office Hours -->
+      <div class="section">
+        <h4>⏰ Office Hours</h4>
+        <p>Monday to Friday: 9:00 AM – 5:00 PM</p>
+        <p>Saturday: 10:00 AM – 1:00 PM</p>
+        <p>Sunday & Holidays: Closed</p>
+      </div>
+
+      <!-- Google Map -->
+      <div class="map-box">
+  <h3>📍 Find Us on Google Maps</h3>
+  <iframe
+    src="https://www.google.com/maps/embed?pb=YOUR_ACTUAL_LOCATION_LINK_HERE"
+    width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy">
+  </iframe>
+</div>
+
+
+      <!-- FAQ Section -->
+      <!-- FAQ Section -->
+<div class="faq-section">
+  <h3>Frequently Asked Questions</h3>
+
+  <div class="faq-box">
+    <div class="faq-item">
+      <button class="faq-question">How do I book a room?</button>
+      <div class="faq-answer">
+        <p>You can book a room by navigating to the "Book a Room" page, selecting your preferences, and submitting the form.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">Can I cancel or change my booking?</button>
+      <div class="faq-answer">
+        <p>Yes. Log into your dashboard and go to booking history to cancel or request changes to your bookings.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">Is there a deadline for booking?</button>
+      <div class="faq-answer">
+        <p>Yes, booking closes a week before the semester begins. We recommend booking early to secure your preferred room.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+      <!-- Social Media Connect -->
+<div class="social-connect">
+  <h3>Connect With Us</h3>
+  <p>Follow us for updates, announcements, and more!</p>
+  <div class="social-icons">
+    <a href="#" class="facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" class="whatsapp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="#" class="instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" class="x-twitter" title="Twitter"><i class="fab fa-x-twitter"></i></a>
+  </div>
+</div>
+
+
+    <!-- Footer -->
+    <footer>
+      <div style="max-width:1000px; margin:auto;">
+        <h2 style="color:#30302f; margin-bottom:1rem;">🏠 Campus Hostel Management</h2>
+        <div style="margin-bottom:1.5rem;">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="booking.html">Book</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <p style="margin:0.5rem 0;">📍 University Avenue, Accra, Ghana</p>
+        <p style="margin:0.5rem 0;">📞 +233 123 456 789 &nbsp; | &nbsp; ✉️ info@campushostels.com</p>
+        <p style="margin-top:2rem; font-size:14px; color:#999;">&copy; 2025 Campus Hostel Management. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="scroll-top-btn">↑</button>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert("Your message has been sent successfully!");
+      document.querySelector("form").reset();
+      return false;
+      document.querySelectorAll(".faq-question").forEach(button => {
+    button.addEventListener("click", () => {
+      const item = button.parentElement;
+      item.classList.toggle("active");
+    });
+  });
+    }
+  </script>
+</body>
+</html>

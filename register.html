@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Register - Campus Hostel Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      background: #f2f2f2;
+      color: #333;
+    }
+
+    .page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+    }
+
+    header {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    nav {
+      background: #444;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #30302f;
+      text-decoration: underline;
+      transition: color 0.3s ease;
+    }
+
+    .content-wrapper {
+      flex: 1;
+      padding-top: 180px;
+      padding-bottom: 60px;
+    }
+
+    .register-container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #30302f;
+      margin-bottom: 2rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 1.5rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 40px;
+    }
+
+    .password-wrapper i {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #666;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover {
+      background: #30302f;
+      color: #000;
+      transition: all 0.3s ease;
+    }
+
+    .social-login {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .social-login p {
+      margin-bottom: 1rem;
+      color: #777;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .social-icons a {
+      font-size: 20px;
+      padding: 12px;
+      color: white;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      transform: scale(1.15);
+    }
+
+    .facebook { background: #3b5998; }
+    .google { background: #db4437; }
+    .x-twitter { background: #000; }
+
+    .faq-section,
+    .social-connect {
+      max-width: 800px;
+      margin: 3rem auto 2rem;
+      padding: 2rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .faq-section h3,
+    .social-connect h3 {
+      font-size: 22px;
+      margin-bottom: 1.5rem;
+      color: #30302f;
+      text-align: center;
+    }
+
+    .faq-item {
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .faq-question {
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-size: 16px;
+      padding: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #333;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      padding: 0 1rem;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+      padding-top: 0.5rem;
+      padding-bottom: 1rem;
+    }
+
+    .social-connect p {
+      font-size: 15px;
+      margin-bottom: 1.5rem;
+      color: #555;
+      text-align: center;
+    }
+    .password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding: 10px 40px 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.password-wrapper i {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #666;
+}
+
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #30302f;
+      border: none;
+      color: #000;
+      padding: 10px 15px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    footer {
+      background: #222;
+      color: #eee;
+      padding: 3rem 1rem;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    footer a {
+      color: #ccc;
+      margin: 0 12px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    footer a:hover {
+      color: #30302f;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="top-bar">
+      <header>
+        <h1>Campus Hostel Management System</h1>
+      </header>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="booking.html">Book a Room</a>
+        <a href="login.html">Login</a>
+        <a href="register.html" style="color: #30302f;">Register</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="register-container">
+        <h2>Create Account</h2>
+    <!-- Inside <form> ... -->
+<form onsubmit="return handleRegister(event)">
+  <label for="username">Username</label>
+  <input type="text" id="username" required>
+
+  <label for="email">Email</label>
+  <input type="email" id="email" required>
+
+  <label for="password">Password</label>
+  <div class="password-wrapper">
+    <input type="password" id="password" required oninput="checkStrength(this.value)">
+    <i class="fas fa-eye" id="togglePassword"></i>
+    <small id="strengthText" style="display:block; margin-top:6px; color:#888;"></small>
+  </div>
+
+  <label for="confirmPassword">Confirm Password</label>
+  <div class="password-wrapper">
+    <input type="password" id="confirmPassword" required>
+    <i class="fas fa-eye" id="toggleConfirm"></i>
+  </div>
+
+  <label style="display: flex; align-items: center; font-size: 14px; margin-top: 10px;">
+    <input type="checkbox" id="terms" required style="margin-right: 10px;">
+    I agree to the <a href="#" style="color: #007bff; margin-left: 5px;">terms and conditions</a>
+  </label>
+
+  <button type="submit">Register</button>
+</form>
+
+
+
+        <div class="social-login">
+          <p>Or register with</p>
+          <div class="social-icons">
+            <a href="#" class="facebook" title="Register with Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="google" title="Register with Google"><i class="fab fa-google"></i></a>
+            <a href="#" class="x-twitter" title="Register with Twitter"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Below Form -->
+      <div class="faq-section">
+        <h3>Need Help With Registration?</h3>
+        <div class="faq-item">
+          <button class="faq-question">Why do I need to register?</button>
+          <div class="faq-answer">
+            <p>Registration helps us manage your room bookings, updates, and profile securely.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Is my data safe?</button>
+          <div class="faq-answer">
+            <p>Yes, we use secure encryption and don't share your information with third parties.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Connect -->
+      <div class="social-connect">
+        <h3>Connect With Us</h3>
+        <p>Stay updated with announcements and hostel updates.</p>
+        <div class="social-icons">
+          <a href="#" class="facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="google" title="Google"><i class="fab fa-google"></i></a>
+          <a href="#" class="x-twitter" title="Twitter"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div style="max-width:1000px; margin:auto;">
+        <h2 style="color:#30302f; margin-bottom:1rem;">🏠 Campus Hostel Management</h2>
+        <div style="margin-bottom:1.5rem;">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="booking.html">Book</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <p style="margin:0.5rem 0;">📍 University Avenue, Accra, Ghana</p>
+        <p style="margin:0.5rem 0;">📞 +233 123 456 789 &nbsp; | &nbsp; ✉️ info@campushostels.com</p>
+        <p style="margin-top:2rem; font-size:14px; color:#999;">&copy; 2025 Campus Hostel Management. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="scroll-top-btn">↑</button>
+
+  <script>
+    function handleRegister(e) {
+  e.preventDefault();
+
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+
+  if (password !== confirmPassword) {
+    alert("Passwords do not match!");
+    return false;
+  }
+
+  if (!document.getElementById("terms").checked) {
+    alert("You must agree to the terms and conditions.");
+    return false;
+  }
+
+  alert("Registration successful (demo only).");
+  return true;
+}
+
+
+    document.querySelectorAll(".faq-question").forEach(button => {
+      button.addEventListener("click", () => {
+        button.parentElement.classList.toggle("active");
+      });
+    });
+    function checkStrength(password) {
+    const strengthText = document.getElementById("strengthText");
+    let strength = "";
+
+    if (password.length < 6) {
+      strength = "Too short";
+      strengthText.style.color = "red";
+    } else if (!/[A-Z]/.test(password) || !/\d/.test(password)) {
+      strength = "Weak (Add uppercase and numbers)";
+      strengthText.style.color = "orange";
+    } else if (!/[!@#$%^&*]/.test(password)) {
+      strength = "Moderate (Add symbols)";
+      strengthText.style.color = "#e69500";
+    } else {
+      strength = "Strong";
+      strengthText.style.color = "green";
+    }
+
+    strengthText.textContent = `Password Strength: ${strength}`;
+  }
+
+  // Toggle Password visibility
+  document.getElementById("togglePassword").addEventListener("click", function () {
+    const pwd = document.getElementById("password");
+    const type = pwd.type === "password" ? "text" : "password";
+    pwd.type = type;
+    this.classList.toggle("fa-eye");
+    this.classList.toggle("fa-eye-slash");
+  });
+
+  document.getElementById("toggleConfirm").addEventListener("click", function () {
+    const pwd = document.getElementById("confirmPassword");
+    const type = pwd.type === "password" ? "text" : "password";
+    pwd.type = type;
+    this.classList.toggle("fa-eye");
+    this.classList.toggle("fa-eye-slash");
+  });
+
+  function handleRegister(e) {
+    e.preventDefault();
+    const password = document.getElementById("password").value;
+    const confirm = document.getElementById("confirmPassword").value;
+
+    if (password !== confirm) {
+      alert("Passwords do not match.");
+      return false;
+    }
+
+    if (!document.getElementById("terms").checked) {
+      alert("Please agree to the terms and conditions.");
+      return false;
+    }
+
+    // Simulated success and redirect
+    alert("Registration successful!");
+    window.location.href = "dashboard.html";
+    return false;
+  }
+  </script>
+</body>
+</html>

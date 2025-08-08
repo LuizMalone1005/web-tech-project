@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Campus Hostel Management - Home</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+    }
+
+    .page-wrapper {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    header {
+      background: #333;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    nav {
+      background: #444;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #30302f;
+      text-decoration: underline;
+      transition: color 0.3s ease;
+    }
+
+    .scrolling-text {
+      background: #222;
+      color: #fff;
+      padding: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    .scrolling-text p {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll-left 15s linear infinite;
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .content-wrapper {
+      flex: 1;
+      padding-top: 270px;
+    }
+
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 5s ease forwards;
+      max-width: 900px;
+      margin: 2rem auto;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .profiles {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .member {
+      width: 200px;
+      margin: 1rem;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      text-align: center;
+      padding: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .member:hover {
+      transform: scale(1.05);
+    }
+
+    .member img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .image-swap {
+      text-align: center;
+      margin: 2rem auto;
+    }
+
+    .image-swap img {
+      width: 80%;
+      max-width: 500px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .popup-buttons {
+      text-align: center;
+      margin: 2rem;
+    }
+
+    .popup-buttons button {
+      margin: 0.5rem;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      background: #333;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .popup-buttons button:hover {
+      background: #30302f;
+      color: #000;
+      transform: scale(1.05);
+    }
+
+    #customPopup {
+      display: none;
+      position: fixed;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      border: 2px solid #444;
+      border-radius: 10px;
+      z-index: 999;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    footer {
+      background: #222;
+      color: #eee;
+      padding: 3rem 1rem;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    footer a {
+      color: #ccc;
+      margin: 0 12px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    footer a:hover {
+      color: #30302f;
+    }
+
+    footer p {
+      margin: 0.5rem 0;
+      font-size: 15px;
+    }
+
+    footer h2 {
+      color: #30302f;
+      margin-bottom: 1rem;
+    }
+
+    .social-icons a {
+      color: white;
+      margin: 0 10px;
+      font-size: 20px;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #30302f;
+    }
+
+    .copyright {
+      margin-top: 2rem;
+      font-size: 14px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="top-bar">
+      <header>
+        <h1>Campus Hostel Management System</h1>
+      </header>
+      <nav>
+        <a href="index.html" style="color: #30302f;">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="booking.html">Book a Room</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="scrolling-text">
+        <p>Affordable campus hostels, secure booking system, and comfortable living for all students — explore our facilities below!</p>
+      </div>
+    </div>
+
+    <div class="content-wrapper">
+      <section class="fade-in-up">
+        <h2 style="color: #333; font-size: 2rem;">Welcome to Campus Hostel Management</h2>
+        <p style="font-size: 1.1rem; color: #555; line-height: 1.6;">
+          Your trusted platform for booking, managing, and exploring campus hostel rooms.
+          Whether you're staying for a semester or the full year, we help you find the right accommodation with ease and confidence.
+        </p>
+        <p style="font-size: 1rem; color: #777; margin-top: 1rem;">
+          👇 Meet our project team and interact with the features we’ve built.
+        </p>
+      </section>
+
+      <section class="profiles">
+        <div class="member">
+          <a href="ps_0240-cv.html"><img src="images/WhatsApp Image 2025-07-17 at 12.52.13_f104ba8a.jpg" alt="Ama"></a>
+          <h3>Maame Efua Dufie Buabeng-Inkum</h3>
+          <p>ID: PS/CSC/22/0240</p>
+        </div>
+        <div class="member">
+          <a href="ps_0173-cv.html"><img src="images/kwame.jpg" alt="Kwame"></a>
+          <h3>Kwame Emmanuel Adom</h3>
+          <p>ID: PS/CSC/22/0173</p>
+        </div>
+        <div class="member">
+          <a href="https://luizmalone1005.github.io/abdulaziz-cv/"><img src="images/profile.jpg" alt="Aziz"></a>
+          <h3>Hamidu Abdul Aziz</h3>
+          <p>ID: PS/CSC/22/0223</p>
+        </div>
+      </section>
+
+      <div class="image-swap">
+        <img id="swapImage" src="images/image-1.jpg" alt="Slideshow">
+      </div>
+
+      <div class="popup-buttons">
+        <button onclick="showAlert()">📢 Notice</button>
+        <button onclick="showConfirm()">🔒 Confirmation</button>
+        <button onclick="showCustomPopup()">💬 Message</button>
+      </div>
+
+      <div id="customPopup">
+        <p>This is a custom popup message for users. You can customize this info box as needed.</p>
+        <button onclick="closeCustomPopup()">Close</button>
+      </div>
+    </div>
+
+    <footer>
+      <h2>🏠 Campus Hostel Management</h2>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="booking.html">Book</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p>📍 Ayensu, University Of Cape Coast</p>
+      <p>📞 +233 123 456 789 &nbsp; | &nbsp; ✉️ info@campushostels.com</p>
+      <div class="social-icons">
+        <a href="#">🔸</a>
+        <a href="#">💬</a>
+        <a href="#">📸</a>
+      </div>
+      <p class="copyright">
+        &copy; 2025 Campus Hostel Management. All rights reserved.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const images = [
+      "images/image-1.jpg",
+      "images/image-2.jpg",
+      "images/image-3.jpg",
+      "images/image-4.jpg",
+      "images/image-5.jpg"
+    ];
+    let currentIndex = 0;
+    const imgElement = document.getElementById("swapImage");
+
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % images.length;
+      imgElement.src = images[currentIndex];
+    }, 3000);
+
+    function showAlert() {
+      alert("🛎️ Important: Hostel booking for the next semester begins Monday, July 29.");
+    }
+
+    function showConfirm() {
+      const result = confirm("Do you want to book a room now?");
+      if (result) {
+        window.location.href = "booking.html";
+      }
+    }
+
+    function showCustomPopup() {
+      document.getElementById("customPopup").style.display = "block";
+    }
+
+    function closeCustomPopup() {
+      document.getElementById("customPopup").style.display = "none";
+    }
+  </script>
+</body>
+</html>

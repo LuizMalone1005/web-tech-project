@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard - Hostel Information System</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding-top: 200px;
+    }
+    .page-wrapper {
+      flex: 1;
+    }
+    .top-bar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+    header {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+    nav {
+      background: #444;
+      text-align: center;
+      padding: 1rem;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #30302f;
+      text-decoration: underline;
+      transition: color 0.3s ease;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .summary-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      gap: 1rem;
+    }
+    .summary-card {
+      flex: 1;
+      background: #f8f8f8;
+      border-left: 5px solid #30302f;
+      padding: 1rem;
+      border-radius: 6px;
+      text-align: center;
+      min-width: 150px;
+    }
+    .summary-card h3 {
+      color: #30302f;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 1rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 1rem;
+      padding: 10px 20px;
+      font-weight: bold;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #30302f;
+      color: black;
+    }
+    table {
+      width: 100%;
+      margin-top: 5rem;
+      border-collapse: collapse;
+    }
+    table th, table td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+    table th {
+      background: #eee;
+    }
+    .dashboard-extras {
+      margin-top: 5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+    .info-box {
+      background: #f9f9f9;
+      border-left: 4px solid #30302f;
+      padding: 1.5rem;
+      border-radius: 6px;
+    }
+    .dashboard-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin: 3rem auto;
+  max-width: 900px;
+  justify-content: space-between;
+}
+.dashboard-form-container {
+  max-width: 600px;
+  width: 90%;
+  margin: 2rem auto;
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.announcement-box,
+.faq-box {
+  flex: 1 1 400px;
+  background: #f9f9f9;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* Responsive stacking for mobile */
+@media (max-width: 768px) {
+  .dashboard-bottom {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .announcement-box,
+  .faq-box {
+    width: 100%;
+  }
+}
+
+    .faq-question {
+      width: 100%;
+      background: #30302f;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      text-align: left;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      font-size: 0.95rem;
+      color: #333;
+      margin-top: 0.5rem;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+    }
+    footer {
+      background: #222;
+      color: #eee;
+      padding: 2rem 1rem;
+      text-align: center;
+      margin-top: auto;
+    }
+    footer a {
+      color: #ccc;
+      margin: 0 12px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    footer a:hover {
+      color: #30302f;
+    }
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #30302f;
+      border: none;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 1000;
+    }
+    @media (max-width: 768px) {
+      .summary-cards {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <div class="top-bar">
+    <header>
+      <h1>Hostel Information System - Dashboard</h1>
+    </header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="booking.html">Book a Room</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <a href="dashboard.html" style="color: #30302f;">Dashboard</a>
+    </nav>
+  </div>
+
+  <div class="container">
+    <h2>Manage Student Booking Records</h2>
+    <div class="summary-cards">
+      <div class="summary-card"><h3>Total Bookings</h3><p id="totalBookings">0</p></div>
+      <div class="summary-card"><h3>Blocks Used</h3><p id="blocksUsed">0</p></div>
+      <div class="summary-card"><h3>Rooms Occupied</h3><p id="roomsUsed">0</p></div>
+    </div>
+    <div class="dashboard-form-container">
+    <label for="name">Full Name</label><input type="text" id="name" />
+    <label for="studentId">Student ID</label><input type="text" id="studentId" />
+    <label for="block">Block</label>
+    <select id="block">
+      <option value="">-- Select Block --</option>
+      <option>Block A</option>
+      <option>Block B</option>
+      <option>Block C</option>
+      <option>Executive</option>
+    </select>
+    <label for="room">Room Number</label><input type="text" id="room" />
+    <label for="semester">Semester</label>
+    <select id="semester">
+      <option value="">-- Select Semester --</option>
+      <option>First Semester</option>
+      <option>Second Semester</option>
+      <option>Full Academic Year</option>
+    </select>
+    <button onclick="addRecord()">Add Record</button>
+    <button onclick="loadRecords()">Retrieve Records</button>
+    <button onclick="logout()">Logout</button>
+    </div>
+    <table id="recordTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Student ID</th>
+          <th>Block</th>
+          <th>Room</th>
+          <th>Semester</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="dashboard-extras">
+    <div class="info-box">
+      <h3>Quick Access</h3>
+      <ul>
+        <li>📌 View current hostel bookings</li>
+        <li>📝 Update your profile & documents</li>
+        <li>📅 See booking history and reminders</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dashboard-bottom">
+    <div class="announcement-box">
+      <h3>📢 Announcements</h3>
+      <ul>
+        <li>🏗️ Maintenance in Block B on Friday</li>
+        <li>📅 Booking deadline: August 20th</li>
+        <li>🎓 Final-year students to vacate by Sept 10</li>
+      </ul>
+    </div>
+    <div class="faq-box">
+      <h3>❓ Frequently Asked Questions</h3>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">How can I edit my booking?</button>
+        <div class="faq-answer">Go to the dashboard, click "Edit" beside your booking, make changes, and click "Save".</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">When is the deadline for bookings?</button>
+        <div class="faq-answer">Bookings close two weeks before the semester begins.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">Can I book more than one room?</button>
+        <div class="faq-answer">No. Each student is allowed to book only one room at a time.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <h2 style="color:#30302f;">🏠 Campus Hostel Management</h2>
+  <div style="margin-bottom:1.2rem;">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="booking.html">Book</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <p>📍 University Avenue, Accra, Ghana</p>
+  <p>📞 +233 123 456 789 &nbsp; | &nbsp; ✉️ info@campushostels.com</p>
+  <p style="margin-top:1rem; font-size:14px; color:#999;">&copy; 2025 Campus Hostel Management. All rights reserved.</p>
+</footer>
+<button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="scroll-top-btn">↑</button>
+<script>
+  let editIndex = null;
+  const getRecords = () => JSON.parse(localStorage.getItem('bookings') || '[]');
+  const saveRecords = (records) => localStorage.setItem('bookings', JSON.stringify(records));
+
+  function addRecord() {
+    const name = document.getElementById('name').value;
+    const studentId = document.getElementById('studentId').value;
+    const block = document.getElementById('block').value;
+    const room = document.getElementById('room').value;
+    const semester = document.getElementById('semester').value;
+
+    if (!name || !studentId || !block || !room || !semester) {
+      alert("Please fill all fields.");
+      return;
+    }
+
+    let records = getRecords();
+    if (editIndex === null) {
+      records.push({ name, studentId, block, room, semester });
+    } else {
+      records[editIndex] = { name, studentId, block, room, semester };
+      editIndex = null;
+    }
+    saveRecords(records);
+    loadRecords();
+    document.querySelectorAll("input, select").forEach(i => i.value = "");
+  }
+
+  function loadRecords() {
+    const records = getRecords();
+    const tbody = document.querySelector("#recordTable tbody");
+    tbody.innerHTML = "";
+    records.forEach((rec, index) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${rec.name}</td>
+        <td>${rec.studentId}</td>
+        <td>${rec.block}</td>
+        <td>${rec.room}</td>
+        <td>${rec.semester}</td>
+        <td class="action-buttons">
+          <button onclick="editRecord(${index})">Edit</button>
+          <button onclick="deleteRecord(${index})">Delete</button>
+        </td>
+      `;
+      tbody.appendChild(row);
+    });
+  }
+
+  function editRecord(index) {
+    const rec = getRecords()[index];
+    document.getElementById('name').value = rec.name;
+    document.getElementById('studentId').value = rec.studentId;
+    document.getElementById('block').value = rec.block;
+    document.getElementById('room').value = rec.room;
+    document.getElementById('semester').value = rec.semester;
+    editIndex = index;
+  }
+
+  function deleteRecord(index) {
+    const records = getRecords();
+    if (confirm("Are you sure you want to delete this record?")) {
+      records.splice(index, 1);
+      saveRecords(records);
+      loadRecords();
+    }
+  }
+
+  function toggleFAQ(button) {
+    button.parentElement.classList.toggle("active");
+  }
+
+  window.onload = loadRecords;
+</script>
+</body>
+</html>
